@@ -62,6 +62,9 @@
     },
     "mongoose@4.13.21": {
       "bson": "1.1.4"
+    },
+    "git-up": {
+      "parse-url": "8.1.0"
     }
   },
   "license": "Apache-2.0"
