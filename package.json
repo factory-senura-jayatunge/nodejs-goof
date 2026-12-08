@@ -65,6 +65,9 @@
     },
     "typeorm": {
       "mongodb": "$mongodb"
+    },
+    "git-up": {
+      "parse-url": "8.1.0"
     }
   },
   "license": "Apache-2.0"
