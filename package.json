@@ -70,6 +70,9 @@
     },
     "git-up": {
       "parse-url": "8.1.0"
+    },
+    "snyk-config": {
+      "nconf": "0.11.4"
     }
   },
   "license": "Apache-2.0"
