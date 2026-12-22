@@ -20,12 +20,12 @@ npm start
 ```
 This will run Goof locally, using a local mongo on the default port and listening on port 3001 (http://localhost:3001)
 
-Note: You *have* to use an old version of MongoDB version due to some of these old libraries' database server APIs. MongoDB 3 is known to work ok.
+Note: Use MongoDB 4.4 or newer and Node.js 20.19 or newer. Mongoose 9's MongoDB driver (7.x) does not support older MongoDB servers or Node.js releases. MongoDB 8.0 is used for this training app's compatibility checks.
 
 You can also run the MongoDB server individually via Docker, such as:
 
 ```sh
-docker run --rm -p 27017:27017 mongo:3
+docker run --rm -p 27017:27017 mongo:8.0
 ```
 
 ## Running with docker-compose
