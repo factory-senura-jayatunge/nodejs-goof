@@ -67,6 +67,9 @@
     },
     "git-up": {
       "parse-url": "8.1.0"
+    },
+    "express": {
+      "debug": "2.6.9"
     }
   },
   "license": "Apache-2.0"
