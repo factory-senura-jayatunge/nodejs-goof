@@ -4,6 +4,7 @@ var assert = require('node:assert/strict');
 var childProcess = require('node:child_process');
 var test = require('node:test');
 var mongoose = require('mongoose');
+var BSON = require('mongodb').BSON;
 
 test('preserves the todo and login schema types and query casting', function () {
   var Todo = mongoose.model('CompatibilityTodo', new mongoose.Schema({
@@ -74,9 +75,10 @@ test('rejects forged BSON values while accepting real ObjectIds', function () {
   var forgedId = { _bsontype: 'ObjectID', id: '' };
   var forgedRegex = { _bsontype: 'BSONRegExp', pattern: '^test', options: '' };
   assert.throws(function () { Model.findById(forgedId).cast(Model); }, /Cast to ObjectId failed/);
-  assert.throws(function () {
-    Model.findOne({ password: forgedRegex }).cast(Model);
-  }, /Cast to string failed/);
+  // Mongoose 9 leaves the forged object in the filter; the driver's BSON
+  // serializer refuses _bsontype values it did not create, so it never reaches the server.
+  var castFilter = Model.findOne({ password: forgedRegex }).cast(Model);
+  assert.throws(function () { BSON.serialize(castFilter); }, { name: 'BSONVersionError' });
   assert.equal(mongoose.isObjectIdOrHexString(forgedId), false);
   var realId = new mongoose.Types.ObjectId();
   assert.ok(Model.findById(realId).cast(Model)._id.equals(realId));

@@ -1,5 +1,5 @@
 # FROM node:6-stretch
-FROM node:18.13.0
+FROM node:24.24.0-bookworm
 
 RUN mkdir /usr/src/goof
 RUN mkdir /tmp/extracted_files
