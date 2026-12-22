@@ -4,7 +4,7 @@ var assert = require('node:assert/strict');
 var path = require('node:path');
 var test = require('node:test');
 var express = require('express');
-var marked = require('marked');
+var marked = require('marked').marked;
 var ejsEngine = require('../ejs-engine');
 
 var views = path.join(__dirname, '..', 'views');
