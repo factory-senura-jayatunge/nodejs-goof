@@ -52,6 +52,9 @@
     "snyk": "^1.244.0"
   },
   "overrides": {
+    "npmconf": {
+      "ini": "1.3.6"
+    },
     "handlebars": "4.7.10",
     "pac-resolver": {
       "netmask": "2.0.1"
